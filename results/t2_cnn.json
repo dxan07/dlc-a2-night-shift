@@ -3,7 +3,7 @@
   "max_len": 75,
   "n_params": 23073,
   "pos_weight": 1.3294568061828613,
-  "train_seconds": 25.173053979873657,
+  "train_seconds": 26.887457847595215,
   "device": "cuda",
   "best_epoch": 6,
   "epochs_run": 8,

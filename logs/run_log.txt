@@ -1,12 +1,16 @@
-[2026-12-23 22:13:40] ENVIRONMENT {"machine": "dxan", "os": "Windows-11-10.0.26300-SP0", "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz", "python": "3.12.10", "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU", "torch": "2.14.1+cu126", "scikit-learn": "1.10.0", "pandas": "3.1.2", "numpy": "2.5.5", "matplotlib": "3.11.2", "pyarrow": "26.0.1", "joblib": "1.6.0", "jupytext": "1.19.8", "nbconvert": "7.18.0", "ipykernel": "7.4.0"}
-[2026-12-23 22:13:40] START 01_urls_baseline
-[2026-12-23 22:15:16] DONE  01_urls_baseline in 96 s
-[2026-12-23 22:15:16] START 02_char_cnn
-[2026-12-23 22:16:13] DONE  02_char_cnn in 56 s
-[2026-12-23 22:16:13] START 03_redteam
-[2026-12-23 22:16:36] DONE  03_redteam in 23 s
-[2026-12-23 22:16:36] START 04_hdfs_rnn
-[2026-12-23 22:17:41] DONE  04_hdfs_rnn in 65 s
-[2026-12-23 22:17:41] START 05_handover
-[2026-12-23 22:18:17] DONE  05_handover in 36 s
-[2026-12-23 22:18:17] ALL NOTEBOOKS FINISHED
+[2026-12-23 23:18:45] ENVIRONMENT {"machine": "dxan", "os": "Windows-11-10.0.26300-SP0", "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz", "python": "3.12.10", "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU", "torch": "2.14.1+cu126", "scikit-learn": "1.10.0", "pandas": "3.1.2", "numpy": "2.5.5", "matplotlib": "3.11.2", "pyarrow": "26.0.1", "joblib": "1.6.0", "jupytext": "1.19.8", "nbconvert": "7.18.0", "ipykernel": "7.4.0"}
+[2026-12-23 23:18:45] START 01_urls_baseline
+[2026-12-23 23:20:24] DONE  01_urls_baseline in 99 s
+[2026-12-23 23:20:24] START 02_char_cnn
+[2026-12-23 23:21:24] DONE  02_char_cnn in 60 s
+[2026-12-23 23:21:24] START 03_redteam
+[2026-12-23 23:21:48] DONE  03_redteam in 24 s
+[2026-12-23 23:21:48] START 04_hdfs_rnn
+[2026-12-23 23:22:55] DONE  04_hdfs_rnn in 67 s
+[2026-12-23 23:22:55] START 05_handover
+[2026-12-23 23:23:32] DONE  05_handover in 36 s
+[2026-12-23 23:23:32] ALL NOTEBOOKS FINISHED
+[2026-12-23 23:40:28] ENVIRONMENT {"machine": "dxan", "os": "Windows-11-10.0.26300-SP0", "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz", "python": "3.12.10", "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU", "torch": "2.14.1+cu126", "scikit-learn": "1.10.0", "pandas": "3.1.2", "numpy": "2.5.5", "matplotlib": "3.11.2", "pyarrow": "26.0.1", "joblib": "1.6.0", "jupytext": "1.19.8", "nbconvert": "7.18.0", "ipykernel": "7.4.0"}
+[2026-12-23 23:40:28] START 06_external_check
+[2026-12-23 23:42:19] DONE  06_external_check in 110 s
+[2026-12-23 23:42:19] ALL NOTEBOOKS FINISHED

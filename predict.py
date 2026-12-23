@@ -5,6 +5,7 @@ Input:   a CSV with a column `url`    -> character-level CNN  (models/cnn.pt)
          or   a CSV with a column `events` -> LSTM            (models/rnn.pt)
          events look like  E5 E22 E5 E11 E9   (commas and [ ] are also accepted)
 Output:  the same rows plus  score (0 to 1)  and  alert (0 or 1).
+The CSV may use commas or semicolons (Excel with Russian settings saves semicolons).
 URLs are treated as plain text. They are never opened.
 """
 import re
@@ -44,16 +45,18 @@ class LogLSTM(nn.Module):
         self.out = nn.Linear(hidden, 1)
 
     def forward(self, x, lengths):             # x: (batch, L), lengths: (batch,)
-        packed = pack_padded_sequence(self.emb(x), lengths.cpu(), batch_first=True, enforce_sorted=False)
+        packed = pack_padded_sequence(self.emb(x), lengths.cpu(),
+                                      batch_first=True, enforce_sorted=False)
         _, (h, _) = self.lstm(packed)          # h[-1]: hidden state after the last real event
         return self.out(h[-1]).squeeze(1)
 
 
 def encode_urls(urls, vocab, L):
-    """Characters -> indices. Longer URLs are cut to the first L characters, shorter ones padded with 0."""
+    """Characters -> indices. Long URLs are cut to L characters, short ones are padded with 0."""
     X = np.zeros((len(urls), L), dtype=np.int64)
     for i, u in enumerate(urls):
-        ids = [vocab.get(c, UNK) for c in str(u).strip().lower()[:L]]   # the training data is all lower-case
+        text = str(u).strip().lower()[:L]      # the training data is all lower-case
+        ids = [vocab.get(c, UNK) for c in text]
         X[i, :len(ids)] = ids
     return torch.from_numpy(X)
 
@@ -78,48 +81,74 @@ def score(model, *tensors, batch=2048):
     """Sigmoid scores for all rows, in batches, on the device where the model is."""
     model.eval()
     device = next(model.parameters()).device
-    out = [torch.sigmoid(model(*[t[i:i + batch].to(device) for t in tensors]).double()).cpu()
-           for i in range(0, len(tensors[0]), batch)]
+    out = []
+    for i in range(0, len(tensors[0]), batch):
+        logits = model(*[t[i:i + batch].to(device) for t in tensors])
+        out.append(torch.sigmoid(logits.double()).cpu())
     return torch.cat(out).numpy()
 
 
 def load_detector(kind):
-    ck = torch.load(MODELS / ("cnn.pt" if kind == "url" else "rnn.pt"), map_location="cpu", weights_only=True)
-    model = CharCNN(len(ck["vocab"]) + 2) if kind == "url" else LogLSTM(len(ck["vocab"]) + 2)
+    """Load the saved network with its vocabulary, maximum length and threshold."""
+    file, network = ("cnn.pt", CharCNN) if kind == "url" else ("rnn.pt", LogLSTM)
+    ck = torch.load(MODELS / file, map_location="cpu", weights_only=True)
+    model = network(len(ck["vocab"]) + 2)      # +2 for padding and unknown
     model.load_state_dict(ck["state_dict"])
     return model, ck["vocab"], ck["max_len"], ck["threshold"]
 
 
+def read_table(path):
+    """Read a CSV with commas or semicolons, saved as UTF-8 or in the Windows Cyrillic encoding."""
+    for encoding in ("utf-8-sig", "cp1251"):
+        try:
+            with open(path, encoding=encoding) as f:
+                header = f.readline()
+            sep = ";" if ";" in header and "," not in header else ","
+            return pd.read_csv(path, sep=sep, encoding=encoding)
+        except UnicodeDecodeError:
+            continue
+    sys.exit("ERROR: cannot read the file. Save it as CSV UTF-8.")
+
+
+def score_urls(urls):
+    model, vocab, L, thr = load_detector("url")
+    has_scheme = urls.str.strip().str.lower().str.match(r"https?://")
+    if (~has_scheme).any():
+        print(f"NOTE: {(~has_scheme).sum()} URL(s) have no http:// or https://.")
+        print("      All training URLs have one, so these scores are less reliable.")
+    return score(model, encode_urls(urls, vocab, L)), thr
+
+
+def score_events(texts):
+    model, vocab, L, thr = load_detector("log")
+    seqs = [parse_events(t) for t in texts]
+    empty = sum(len(s) == 0 for s in seqs)
+    if empty:
+        print(f"NOTE: {empty} row(s) contain no event IDs such as E5. Check these rows by hand.")
+    return score(model, *encode_events(seqs, vocab, L)), thr
+
+
 def predict_frame(df):
+    """Return a copy of df with the columns score and alert."""
     cols = {c.strip().lower(): c for c in df.columns}
     if "url" in cols:
-        model, vocab, L, thr = load_detector("url")
-        urls = df[cols["url"]].astype(str)
-        no_scheme = int((~urls.str.strip().str.lower().str.match(r"https?://")).sum())
-        if no_scheme:
-            print(f"NOTE: {no_scheme} URL(s) have no http:// or https://. All training URLs have one, so these scores are less reliable.")
-        p = score(model, encode_urls(urls, vocab, L))
         kind = "url (CNN)"
+        p, thr = score_urls(df[cols["url"]].astype(str))
     elif "events" in cols:
-        model, vocab, L, thr = load_detector("log")
-        seqs = [parse_events(t) for t in df[cols["events"]]]
-        empty = sum(len(s) == 0 for s in seqs)
-        if empty:
-            print(f"NOTE: {empty} row(s) contain no event IDs such as E5. Check these rows by hand.")
-        p = score(model, *encode_events(seqs, vocab, L))
         kind = "events (LSTM)"
+        p, thr = score_events(df[cols["events"]])
     else:
         sys.exit("ERROR: the input CSV needs a column named 'url' or 'events'.")
     out = df.copy()
     out["score"] = np.round(p, 6)
     out["alert"] = (p >= thr).astype(int)
-    print(f"input column: {kind} | rows: {len(out)} | threshold: {thr:.6f} | alerts: {int(out['alert'].sum())}")
+    print(f"input: {kind} | rows: {len(out)} | threshold: {thr:.6f} | alerts: {out['alert'].sum()}")
     return out
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit("Usage: python predict.py input.csv output.csv")
-    result = predict_frame(pd.read_csv(sys.argv[1], encoding="utf-8-sig"))
+    result = predict_frame(read_table(sys.argv[1]))
     result.to_csv(sys.argv[2], index=False)
     print("saved:", sys.argv[2])

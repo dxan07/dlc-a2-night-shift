@@ -25,7 +25,7 @@
   "vocab": 31,
   "n_params": 21553,
   "pos_weight": 33.157447814941406,
-  "train_seconds": 27.849478483200073,
+  "train_seconds": 27.92907691001892,
   "best_epoch": 3,
   "epochs_run": 5,
   "threshold": 0.9903173501461897,

@@ -70,11 +70,11 @@
     "alerts": 13339,
     "threshold": 0.549221651720547
   },
+  "n_features": 200000,
   "path_after_normalisation": {
     "legitimate": 0.0,
     "phishing": 0.284154737728466
   },
-  "n_features": 200000,
   "splits": {
     "train": {
       "rows": 165452,

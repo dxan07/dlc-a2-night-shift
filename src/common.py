@@ -2,7 +2,8 @@
 import json, os, random
 from pathlib import Path
 
-os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"      # must be set before CUDA starts, needed for repeatable GPU results
+# Must be set before CUDA starts. Needed for repeatable results on the GPU.
+os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
 
 import numpy as np
 import pandas as pd
@@ -24,8 +25,11 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def set_seed(seed=SEED):
-    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
-    torch.use_deterministic_algorithms(True)             # without this, two GPU runs with seed 42 gave different LSTMs
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    # Without the next line, two GPU runs with seed 42 gave two different LSTMs.
+    torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
 
@@ -45,13 +49,24 @@ def best_f1_threshold(y_val, p_val):
 
 
 def metrics(y, p, thr):
-    y, pred = np.asarray(y).astype(int), (np.asarray(p) >= thr).astype(int)
+    """All metrics used in the report. y = true labels, p = scores, thr = alarm threshold."""
+    y = np.asarray(y).astype(int)
+    pred = (np.asarray(p) >= thr).astype(int)
     tn, fp, fn, tp = (int(v) for v in confusion_matrix(y, pred, labels=[0, 1]).ravel())
-    precision, recall = tp / max(tp + fp, 1), tp / max(tp + fn, 1)
-    return dict(pr_auc=float(average_precision_score(y, p)),
-                f1=2 * tp / max(2 * tp + fp + fn, 1), precision=precision, recall=recall,
-                fpr=fp / max(fp + tn, 1), tp=tp, fp=fp, tn=tn, fn=fn,
-                n=len(y), n_pos=int(y.sum()), alerts=tp + fp, threshold=float(thr))
+    return dict(
+        pr_auc=float(average_precision_score(y, p)),
+        f1=2 * tp / max(2 * tp + fp + fn, 1),
+        precision=tp / max(tp + fp, 1),        # how many alarms were real
+        recall=tp / max(tp + fn, 1),           # how many attacks were found
+        fpr=fp / max(fp + tn, 1),              # share of harmless inputs that were flagged
+        tp=tp, fp=fp, tn=tn, fn=fn,
+        n=len(y), n_pos=int(y.sum()), alerts=tp + fp, threshold=float(thr),
+    )
+
+
+def show(m, names=("pr_auc", "f1", "precision", "recall", "fpr")):
+    """Short one-line view of a metrics dictionary."""
+    return "  ".join(f"{k} {m[k]:.4f}" for k in names)
 
 
 def save_json(obj, name):
