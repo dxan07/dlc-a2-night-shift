@@ -1,0 +1,95 @@
+{
+  "facts": {
+    "rows": 235795,
+    "phishing": 100945,
+    "legitimate": 134850,
+    "phishing_share": 0.42810492164804176,
+    "unique_domains": 220086,
+    "missing": 0,
+    "duplicate_urls": 425,
+    "conflicting_urls": 0
+  },
+  "overlap": {
+    "train & val": 0,
+    "train & test": 0,
+    "val & test": 0
+  },
+  "near_overlap": {
+    "same host without www.": {
+      "legitimate": 4.9657364187108946e-05,
+      "phishing": 0.022192242833052277
+    },
+    "same last two labels": {
+      "legitimate": 0.14380772668586753,
+      "phishing": 0.5258684654300169
+    }
+  },
+  "best_C": 10,
+  "rule_val": {
+    "pr_auc": 0.9962772804276169,
+    "f1": 0.9967431040212695,
+    "precision": 1.0,
+    "recall": 0.9935073539154631,
+    "fpr": 0.0,
+    "tp": 14996,
+    "fp": 0,
+    "tn": 20286,
+    "fn": 98,
+    "n": 35380,
+    "n_pos": 15094,
+    "alerts": 14996,
+    "threshold": 0.5
+  },
+  "raw_val": {
+    "pr_auc": 0.9991340073876133,
+    "f1": 0.997310489092539,
+    "precision": 0.999667176995274,
+    "recall": 0.994964886709951,
+    "fpr": 0.00024647540175490486,
+    "tp": 15018,
+    "fp": 5,
+    "tn": 20281,
+    "fn": 76,
+    "n": 35380,
+    "n_pos": 15094,
+    "alerts": 15023,
+    "threshold": 0.2119005091308401
+  },
+  "normalised_val": {
+    "pr_auc": 0.9459292834696141,
+    "f1": 0.8719445714486688,
+    "precision": 0.9293050453557238,
+    "recall": 0.8212534782032596,
+    "fpr": 0.046485260770975055,
+    "tp": 12396,
+    "fp": 943,
+    "tn": 19343,
+    "fn": 2698,
+    "n": 35380,
+    "n_pos": 15094,
+    "alerts": 13339,
+    "threshold": 0.549221651720547
+  },
+  "path_after_normalisation": {
+    "legitimate": 0.0,
+    "phishing": 0.284154737728466
+  },
+  "n_features": 200000,
+  "splits": {
+    "train": {
+      "rows": 165452,
+      "domains": 154060,
+      "phishing": 0.429284626356889
+    },
+    "val": {
+      "rows": 35380,
+      "domains": 33013,
+      "phishing": 0.42662521198417186
+    },
+    "test": {
+      "rows": 34963,
+      "domains": 33013,
+      "phishing": 0.4240196779452564
+    }
+  }
+}
