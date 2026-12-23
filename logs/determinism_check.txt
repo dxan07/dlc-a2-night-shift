@@ -1,0 +1,4 @@
+device: cuda, torch 2.14.1+cu126
+CNN: largest weight difference between two trainings = 0.0
+LSTM: largest weight difference between two trainings = 0.0
+PASSED

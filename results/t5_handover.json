@@ -1,0 +1,13 @@
+{
+  "mail": {
+    "assumed_phishing_share": 0.01,
+    "true_alerts": 99.71669477234401,
+    "false_alarms": 5.899294865428543,
+    "false_alarms_if_links_have_a_path": 9900.0
+  },
+  "sample_alerts": 0,
+  "sample_true": 0,
+  "sample_correct": 20,
+  "tool_diff_url": 0.0002872567261420489,
+  "tool_diff_log": 5.1512742151427204e-05
+}
