@@ -1,0 +1,52 @@
+{
+  "event_share_test": {
+    "E7": {
+      "normal": 0.0,
+      "anomaly": 0.2094081942336874
+    },
+    "E13": {
+      "normal": 0.0,
+      "anomaly": 0.042488619119878605
+    },
+    "E20": {
+      "normal": 0.0003662835950734856,
+      "anomaly": 0.2852807283763278
+    },
+    "E27": {
+      "normal": 0.0,
+      "anomaly": 0.0622154779969651
+    }
+  },
+  "DETECTED 1": {
+    "score_counts": 0.9999995864584639,
+    "train_copies": 247,
+    "train_copies_anomalous": 247
+  },
+  "DETECTED 2": {
+    "score_counts": 0.9999489966200001,
+    "train_copies": 0,
+    "train_copies_anomalous": 0
+  },
+  "MISSED": {
+    "score_counts": 0.9459457013152334,
+    "train_copies": 1,
+    "train_copies_anomalous": 1
+  },
+  "missed_without_last_event": {
+    "train_copies": 586,
+    "anomalous": 0
+  },
+  "train_blocks_ending_in_E27": {
+    "n": 8,
+    "anomalous": 8
+  },
+  "train_short": {
+    "n": 1172,
+    "anomalous": 1172
+  },
+  "either_model": {
+    "missed": 2,
+    "false_alarms": 33,
+    "lstm_misses_found_by_counts": 10
+  }
+}
