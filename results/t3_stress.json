@@ -1,0 +1,14 @@
+{
+  "n_legit": 20286,
+  "flagged": {
+    "unchanged": 0.0003450655624568668,
+    "+ /": 1.0,
+    "+ /contact": 1.0,
+    "+ /news/annual-report": 1.0
+  },
+  "threshold": 0.15041543019136597,
+  "fooled": {
+    "legitimate": 5,
+    "phishing": 5
+  }
+}

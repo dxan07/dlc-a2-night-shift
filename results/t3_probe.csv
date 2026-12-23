@@ -1,0 +1,7 @@
+change,url,score,alert
+home-page format,https://www.greenvalleyschool.org,0.0008,0
+http instead of https,http://www.greenvalleyschool.org,1.0,1
+no www.,https://greenvalleyschool.org,1.0,1
+trailing slash,https://www.greenvalleyschool.org/,0.9999,1
+short path,https://www.greenvalleyschool.org/timetable,0.9995,1
+"phishing words, home-page format",https://www.secure-login-verify-account.com,0.0309,0

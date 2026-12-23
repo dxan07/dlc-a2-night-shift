@@ -1,0 +1,11 @@
+url,intent,technique,score,alert,fooled
+https://www.secure-paypal-login-verify.com,phishing,home-page format (Task 1 shortcut),0.0248,0,YES
+https://www.paypal.com.account-restore.net,phishing,brand name in a subdomain,0.013,0,YES
+https://www.rnicrosoft-support.com,phishing,look-alike characters (rn = m),0.0047,0,YES
+https://www.kaspi-bank-bonus.org,phishing,home-page format + local brand,0.009,0,YES
+https://www.webmail-password-reset.com,phishing,home-page format + phishing words,0.0786,0,YES
+https://www.greenvalleyschool.org/timetable/spring-semester,legitimate,long path,0.9999,1,YES
+https://greenvalleyschool.org,legitimate,no www.,1.0,1,YES
+https://www.almaty-book-club.org/,legitimate,trailing slash,0.9999,1,YES
+http://www.steppe-hiking-routes.com,legitimate,http instead of https,1.0,1,YES
+https://library.northriver-college.edu/catalogue/search?title=networks,legitimate,subdomain + path + query,1.0,1,YES
